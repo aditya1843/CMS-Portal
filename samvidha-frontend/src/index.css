@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-body: 'DM Sans', 'system-ui', 'sans-serif';
+  --font-display: 'Fraunces', 'system-ui', 'sans-serif';
+  --font-mono: 'DM Mono', 'monospace';
+
+  --color-ink-950: #08080A;
+  --color-ink-900: #0D0D0F;
+  --color-ink-800: #1A1A1F;
+  --color-ink-700: #26262E;
+  --color-ink-600: #3A3A45;
+  --color-ink-500: #5A5A6A;
+  --color-ink-400: #8A8A9A;
+  --color-ink-300: #ADADBE;
+  --color-ink-200: #D0D0DC;
+  --color-ink-100: #EBEBF0;
+  --color-ink-50: #F5F5F8;
+
+  --color-azure-600: #1A56DB;
+  --color-azure-500: #2563EB;
+  --color-azure-400: #3B82F6;
+  --color-azure-300: #93C5FD;
+  --color-azure-100: #DBEAFE;
+  --color-azure-50: #EFF6FF;
+
+  --color-amber-600: #D97706;
+  --color-amber-500: #F59E0B;
+  --color-amber-400: #FBBF24;
+  --color-amber-100: #FEF3C7;
+  --color-amber-50: #FFFBEB;
+
+  --color-rose-600: #E11D48;
+  --color-rose-500: #F43F5E;
+  --color-rose-100: #FFE4E6;
+  --color-rose-50: #FFF1F2;
+
+  --color-emerald-600: #059669;
+  --color-emerald-500: #10B981;
+  --color-emerald-100: #D1FAE5;
+  --color-emerald-50: #ECFDF5;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-900 dark:text-white transition-colors duration-300;
+    font-family: var(--font-body);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D0D0DC; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #ADADBE; }
+
+/* Drag-drop utilities */
+.dragging { opacity: 0.4; }
+.drag-over { background: #EFF6FF !important; border: 2px dashed #3B82F6 !important; }
+
+/* Timetable */
+.timetable-cell {
+  min-height: 64px;
+  transition: background 0.15s;
+}
+.timetable-cell:hover { background: #EFF6FF; }
+
+.timetable-event {
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.timetable-event:active { cursor: grabbing; transform: scale(1.02); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+/* Tab transitions */
+.tab-panel { animation: fadeSlide 0.2s ease; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Badge pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse { animation: pulse-dot 2s infinite; }
+
+/* Toast */
+.toast {
+  animation: toastIn 0.3s ease forwards;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
