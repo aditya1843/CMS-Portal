@@ -28,13 +28,18 @@ const PortalSelection = () => {
       alert('Please enter CAPTCHA');
       return;
     }
+    if (studentCaptcha !== 'Y8WZ0m') {
+      alert('Invalid CAPTCHA');
+      return;
+    }
     try {
       const response = await login(studentId, studentPassword);
       localStorage.setItem('token', response.data.access_token);
       setUser(response.data.user, 'student');
       navigate('/dashboard');
     } catch (err) {
-      alert('Invalid Student Credentials');
+      console.error('Student login error:', err);
+      alert(err.response?.data?.message || err.message || 'Invalid Student Credentials');
     }
   };
 
@@ -44,13 +49,18 @@ const PortalSelection = () => {
       alert('Please enter CAPTCHA');
       return;
     }
+    if (adminCaptcha !== 'A4X9B') {
+      alert('Invalid CAPTCHA');
+      return;
+    }
     try {
       const response = await login(adminId, adminPassword);
       localStorage.setItem('token', response.data.access_token);
       setUser(response.data.user, 'admin');
       navigate('/admin/dashboard');
     } catch (err) {
-      alert('Invalid Admin Credentials');
+      console.error('Admin login error:', err);
+      alert(err.response?.data?.message || err.message || 'Invalid Admin Credentials');
     }
   };
 

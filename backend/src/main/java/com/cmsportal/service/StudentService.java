@@ -39,9 +39,10 @@ public class StudentService {
     }
 
     public Student createStudent(StudentRequest req) {
-        // Create a linked User account for the student (default password = email prefix)
-        String defaultUsername = req.getEmail().split("@")[0];
-        String defaultPassword = passwordEncoder.encode(defaultUsername + "123");
+        // Create a linked User account for the student (username = full email, default password = email prefix + "123")
+        String defaultUsername = req.getEmail();
+        String emailPrefix = req.getEmail().split("@")[0];
+        String defaultPassword = passwordEncoder.encode(emailPrefix + "123");
 
         User user = User.builder()
                 .username(defaultUsername)
@@ -117,7 +118,13 @@ public class StudentService {
     public Student updateStudent(Long id, StudentRequest req) {
         Student student = studentRepository.findById(id).orElseThrow();
         if (req.getName() != null) student.setName(req.getName());
-        if (req.getEmail() != null) student.setEmail(req.getEmail());
+        if (req.getEmail() != null) {
+            student.setEmail(req.getEmail());
+            if (student.getUser() != null) {
+                student.getUser().setUsername(req.getEmail());
+                userRepository.save(student.getUser());
+            }
+        }
         if (req.getPhone() != null) student.setPhone(req.getPhone());
         if (req.getAddress() != null) student.setAddress(req.getAddress());
         if (req.getGuardian() != null) student.setGuardian(req.getGuardian());

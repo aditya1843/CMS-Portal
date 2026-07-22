@@ -37,6 +37,7 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         // Public
                         .requestMatchers("/api/auth/**").permitAll()
                         // Student routes
@@ -47,12 +48,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/timetable/**").hasAnyRole("STUDENT", "ADMIN", "SUPERADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/notifications").hasAnyRole("STUDENT", "ADMIN", "SUPERADMIN")
                         // Admin routes
-                        .requestMatchers("/api/students/**").hasAnyRole("ADMIN", "SUPERADMIN")
-                        .requestMatchers("/api/messages/**").hasAnyRole("ADMIN", "SUPERADMIN")
-                        .requestMatchers("/api/notifications/**").hasAnyRole("ADMIN", "SUPERADMIN")
-                        .requestMatchers("/api/broadcasts/**").hasAnyRole("ADMIN", "SUPERADMIN")
+                        .requestMatchers("/api/students/**", "/api/students").hasAnyRole("ADMIN", "SUPERADMIN")
+                        .requestMatchers("/api/messages/**", "/api/messages").hasAnyRole("ADMIN", "SUPERADMIN")
+                        .requestMatchers("/api/notifications/**", "/api/notifications").hasAnyRole("ADMIN", "SUPERADMIN")
+                        .requestMatchers("/api/broadcasts/**", "/api/broadcasts").hasAnyRole("ADMIN", "SUPERADMIN")
                         // SuperAdmin routes
-                        .requestMatchers("/api/superadmin/**").hasRole("SUPERADMIN")
+                        .requestMatchers("/api/superadmin/**", "/api/superadmin").hasRole("SUPERADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
@@ -62,7 +63,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
+        config.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5173"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
