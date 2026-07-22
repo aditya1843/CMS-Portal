@@ -138,6 +138,42 @@ public class DataInitializer implements CommandLineRunner {
                 .user(studentUser2)
                 .build());
 
+        // ── Student 3 ────────────────────────────────────────────────────────
+        User studentUser3 = userRepository.save(User.builder()
+                .username("rohan.sharma")
+                .password(passwordEncoder.encode("student123"))
+                .name("Rohan Sharma")
+                .role(User.Role.STUDENT)
+                .build());
+
+        Student student3 = studentRepository.save(Student.builder()
+                .name("Rohan Sharma")
+                .email("rohan.sharma@student.cms.edu")
+                .phone("+91 98400 33333")
+                .address("78, Lake View Road, Chennai - 600096")
+                .guardian("Anoop Sharma")
+                .guardianPhone("+91 98400 44444")
+                .dob("2003-11-05")
+                .grade("CSE-A-2024")
+                .status("active")
+                .gpa(8.2)
+                .attendance(88.0)
+                .photo("RS")
+                .user(studentUser3)
+                .build());
+
+        // Attendance records for student3
+        for (int i = 0; i < subjects.length; i++) {
+            double pct = Math.round((double) (attended[i] - 2) / total[i] * 1000.0) / 10.0;
+            attendanceRepository.save(Attendance.builder()
+                    .student(student3)
+                    .subject(subjects[i])
+                    .totalClasses(total[i])
+                    .attendedClasses(attended[i] - 2)
+                    .percentage(pct)
+                    .build());
+        }
+
         // ── Messages ─────────────────────────────────────────────────────────
         messageRepository.save(Message.builder().senderName("Rajesh Kumar (Parent)").senderAvatar("RK")
                 .lastMessage("Regarding Arjun's semester fees").timestamp(LocalDateTime.now().minusHours(2))
@@ -166,6 +202,7 @@ public class DataInitializer implements CommandLineRunner {
         log.info("  Admin      → username: admin       password: admin123");
         log.info("  Student 1  → username: arjun.kumar password: student123");
         log.info("  Student 2  → username: priya.nair  password: student123");
+        log.info("  Student 3  → username: rohan.sharma password: student123");
         log.info("──────────────────────────────────────────");
     }
 }

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import AdminLayout from '../layouts/AdminLayout'
 import { Card, Badge, Avatar, Button, Tabs, Input, Modal } from '../components/ui'
-import { ArrowLeft, Mail, Phone, MapPin, Calendar, User, Edit2, ShieldCheck, Lock, CheckCircle2 } from 'lucide-react'
-import { getStudent, updateStudent } from '../../services/api'
+import { ArrowLeft, Mail, Phone, MapPin, Calendar, User, Edit2, ShieldCheck, Lock, CheckCircle2, Trash2 } from 'lucide-react'
+import { getStudent, updateStudent, deleteStudent } from '../../services/api'
 
 const BRANCHES = ['MECH', 'CSE', 'DS', 'AIML', 'CIVIL']
 const SECTIONS = ['A', 'B', 'C', 'D']
@@ -13,10 +13,22 @@ const TABS = ['Overview', 'Attendance', 'Notes', 'Password']
 
 export default function StudentProfile() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [student, setStudent] = useState(null)
   const [loading, setLoading] = useState(true)
 
   const [editModal, setEdit] = useState(false)
+
+  const handleDelete = async () => {
+    if (window.confirm("Are you sure you want to delete this student profile? This action is irreversible.")) {
+      try {
+        await deleteStudent(id)
+        navigate('/admin/students')
+      } catch (err) {
+        console.error('Failed to delete student', err)
+      }
+    }
+  }
   const [pwModal, setPw] = useState(false)
   const [newPw, setNewPw] = useState('')
   const [pwSuccess, setPwSuccess] = useState(false)
@@ -144,6 +156,7 @@ export default function StudentProfile() {
               <div className="flex gap-2">
                 <Button variant="secondary" size="sm" icon={<Edit2 size={13} />} onClick={() => setEdit(true)}>Edit</Button>
                 <Button variant="secondary" size="sm" icon={<Lock size={13} />} onClick={() => setPw(true)}>Password</Button>
+                <Button variant="danger" size="sm" icon={<Trash2 size={13} />} onClick={handleDelete}>Delete</Button>
               </div>
             </div>
             <div className="flex flex-wrap gap-4 mt-4 text-sm text-ink-50">

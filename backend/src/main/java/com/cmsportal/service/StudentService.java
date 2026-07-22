@@ -3,12 +3,12 @@ package com.cmsportal.service;
 import com.cmsportal.dto.StudentRequest;
 import com.cmsportal.entity.Student;
 import com.cmsportal.entity.User;
-import com.cmsportal.repository.StudentRepository;
-import com.cmsportal.repository.UserRepository;
+import com.cmsportal.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -19,6 +19,9 @@ public class StudentService {
     private final StudentRepository studentRepository;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AttendanceRepository attendanceRepository;
+    private final ExamRepository examRepository;
+    private final FeeTransactionRepository feeTransactionRepository;
 
     /** Get the student profile for the currently authenticated user */
     public Student getMyProfile() {
@@ -84,5 +87,17 @@ public class StudentService {
         if (req.getGpa() != null) student.setGpa(req.getGpa());
         if (req.getAttendance() != null) student.setAttendance(req.getAttendance());
         return studentRepository.save(student);
+    }
+
+    @Transactional
+    public void deleteStudent(Long id) {
+        Student student = studentRepository.findById(id).orElseThrow();
+        attendanceRepository.deleteAll(attendanceRepository.findByStudent(student));
+        examRepository.deleteAll(examRepository.findByStudent(student));
+        feeTransactionRepository.deleteAll(feeTransactionRepository.findByStudentOrderByTransactionDateDesc(student));
+        studentRepository.delete(student);
+        if (student.getUser() != null) {
+            userRepository.delete(student.getUser());
+        }
     }
 }

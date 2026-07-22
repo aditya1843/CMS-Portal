@@ -34,7 +34,7 @@ export default function StudentList() {
 
   const filtered = students.filter(s => {
     const q = search.toLowerCase()
-    const matchQ = !q || s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q) || s.id.includes(q)
+    const matchQ = !q || s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q) || String(s.id).includes(q)
     
     // Parse student's grade string (format: BRANCH-SECTION-BATCH or just OLD_GRADE)
     const [sBranch, sSection, sBatch] = s.grade.split('-')

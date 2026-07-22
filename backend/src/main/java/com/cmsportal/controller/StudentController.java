@@ -35,4 +35,10 @@ public class StudentController {
     public ResponseEntity<Student> update(@PathVariable Long id, @RequestBody StudentRequest req) {
         return ResponseEntity.ok(studentService.updateStudent(id, req));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        studentService.deleteStudent(id);
+        return ResponseEntity.ok().build();
+    }
 }
