@@ -24,9 +24,34 @@ public class ExamService {
         List<Exam> upcoming = examRepository.findByStudentAndType(student, "upcoming");
         List<Exam> past     = examRepository.findByStudentAndType(student, "past");
 
+        List<Map<String, Object>> formattedUpcoming = upcoming.stream().map(e -> {
+            Map<String, Object> m = new HashMap<>();
+            m.put("id", e.getId());
+            m.put("name", e.getSubject());
+            m.put("type", e.getType());
+            m.put("status", "Scheduled");
+            m.put("date", e.getExamDate());
+            m.put("time", e.getExamTime());
+            m.put("venue", e.getVenue());
+            return m;
+        }).toList();
+
+        List<Map<String, Object>> formattedPast = past.stream().map(e -> {
+            Map<String, Object> m = new HashMap<>();
+            m.put("id", e.getId());
+            m.put("name", e.getSubject());
+            m.put("type", e.getType());
+            m.put("date", e.getExamDate());
+            m.put("marksObtained", e.getMarksObtained());
+            m.put("totalMarks", e.getTotalMarks());
+            m.put("grade", e.getGrade());
+            m.put("remarks", e.getRemarks());
+            return m;
+        }).toList();
+
         Map<String, Object> result = new HashMap<>();
-        result.put("upcoming", upcoming);
-        result.put("past", past);
+        result.put("upcoming", formattedUpcoming);
+        result.put("past", formattedPast);
         return result;
     }
 }

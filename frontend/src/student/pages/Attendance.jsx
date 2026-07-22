@@ -24,6 +24,8 @@ const Attendance = () => {
     </div>
   );
 
+  const totalClasses = data?.subjects?.reduce((acc, sub) => acc + sub.total, 0) || 0;
+
   return (
     <div className="max-w-6xl mx-auto space-y-10 pb-20">
       {/* Header section */}
@@ -55,7 +57,7 @@ const Attendance = () => {
              <Calendar size={24} />
            </div>
            <div>
-             <p className="text-sm font-bold text-ink-900 dark:text-white">128 Classes</p>
+             <p className="text-sm font-bold text-ink-900 dark:text-white">{totalClasses} Classes</p>
              <p className="text-[10px] font-black text-ink-500 dark:text-ink-400 uppercase tracking-widest mt-0.5">Total Sessions Conducted</p>
            </div>
         </Card>
@@ -64,7 +66,7 @@ const Attendance = () => {
              <TrendingUp size={24} />
            </div>
            <div>
-             <p className="text-sm font-bold text-ink-900 dark:text-white">82.5% Average</p>
+             <p className="text-sm font-bold text-ink-900 dark:text-white">{data?.overall_percentage}% Average</p>
              <p className="text-[10px] font-black text-ink-500 dark:text-ink-400 uppercase tracking-widest mt-0.5">Consistent Performance</p>
            </div>
         </Card>

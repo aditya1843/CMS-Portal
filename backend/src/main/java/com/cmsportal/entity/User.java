@@ -3,16 +3,6 @@ package com.cmsportal.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-/**
- * Entity representing an authenticated user in the CMS Portal.
- *
- * <p>Schema: {@code users} table</p>
- * <ul>
- *   <li>Supports three roles: STUDENT, ADMIN, SUPERADMIN</li>
- *   <li>Username must be unique (typically email or roll number)</li>
- *   <li>Password is stored as a BCrypt hash</li>
- * </ul>
- */
 @Entity
 @Table(name = "users")
 @Data

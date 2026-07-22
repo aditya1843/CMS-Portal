@@ -44,29 +44,56 @@ public class FeeService {
                 feeBreakdownItem("Exam Fee", 10000, totalPaid >= 125000)
         );
 
+        List<Map<String, Object>> formattedHistory = history.stream().map(t -> {
+            Map<String, Object> m = new HashMap<>();
+            m.put("receipt_no", t.getReceiptNumber());
+            m.put("date", t.getTransactionDate().toLocalDate().toString());
+            m.put("amount", t.getAmount());
+            m.put("method", t.getMode());
+            m.put("status", t.getStatus());
+            return m;
+        }).toList();
+
         Map<String, Object> result = new HashMap<>();
         result.put("summary", summary);
         result.put("breakdown", breakdown);
-        result.put("history", history);
+        result.put("history", formattedHistory);
         return result;
     }
 
-    public FeeTransaction recordPayment(Student student, Map<String, Object> paymentData) {
+    public Map<String, Object> recordPayment(Student student, Map<String, Object> paymentData) {
+        double amount = TOTAL_FEE;
+        if (paymentData.get("amount") != null) {
+            amount = ((Number) paymentData.get("amount")).doubleValue();
+        }
+        String mode = "Online";
+        if (paymentData.get("method") != null) {
+            mode = (String) paymentData.get("method");
+        }
+
         FeeTransaction txn = FeeTransaction.builder()
                 .student(student)
                 .description("Online Payment")
-                .amount(TOTAL_FEE)
-                .mode("Online")
+                .amount(amount)
+                .mode(mode)
                 .status("Success")
                 .transactionDate(LocalDateTime.now())
                 .receiptNumber("RCP" + System.currentTimeMillis())
                 .build();
-        return feeTransactionRepository.save(txn);
+        
+        FeeTransaction saved = feeTransactionRepository.save(txn);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("transaction_id", saved.getReceiptNumber());
+        response.put("message", "Payment Successful!");
+        response.put("amount", saved.getAmount());
+        response.put("receipt_no", saved.getReceiptNumber());
+        return response;
     }
 
     private Map<String, Object> feeBreakdownItem(String name, double amount, boolean paid) {
         Map<String, Object> item = new HashMap<>();
-        item.put("name", name);
+        item.put("type", name);
         item.put("amount", amount);
         item.put("paid", paid ? amount : 0);
         item.put("status", paid ? "Paid" : "Pending");

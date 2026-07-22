@@ -3,18 +3,6 @@ package com.cmsportal.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-/**
- * Entity representing a student enrolled in the institution.
- *
- * <p>Schema: {@code students} table</p>
- * <ul>
- *   <li>Linked one-to-one with a {@link User} account for login</li>
- *   <li>Grade format: "BRANCH-SECTION-BATCH" e.g. "CSE-A-2024"</li>
- *   <li>Status values: "active" | "inactive"</li>
- *   <li>GPA range: 0.0 – 10.0 (or 0.0 – 4.0 based on institution scale)</li>
- *   <li>Attendance: aggregate percentage stored as a double</li>
- * </ul>
- */
 @Entity
 @Table(name = "students")
 @Data
@@ -48,7 +36,7 @@ public class Student {
     @Column(length = 15)
     private String guardianPhone;
 
-    /** Date of birth in "YYYY-MM-DD" format. */
+    /** "YYYY-MM-DD" format. */
     @Column(length = 10)
     private String dob;
 
