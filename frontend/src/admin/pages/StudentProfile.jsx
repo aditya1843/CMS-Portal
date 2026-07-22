@@ -214,11 +214,11 @@ export default function StudentProfile() {
                 <h3 className="text-xs font-semibold text-ink-400 uppercase tracking-wide mb-3">Academic Summary</h3>
                 <div className="space-y-2">
                   {[
-                    { label: 'Mathematics', score: 87 },
-                    { label: 'English', score: 74 },
-                    { label: 'Physics', score: 91 },
-                    { label: 'Biology', score: 68 },
-                    { label: 'CS', score: 95 },
+                    { label: 'Mathematics', score: Math.min(100, Math.max(0, Math.round((student?.gpa || 8.0) * 10))) },
+                    { label: 'English', score: Math.min(100, Math.max(0, Math.round((student?.gpa || 8.0) * 10 - 5))) },
+                    { label: 'Physics', score: Math.min(100, Math.max(0, Math.round((student?.gpa || 8.0) * 10 + 2))) },
+                    { label: 'Biology', score: Math.min(100, Math.max(0, Math.round((student?.gpa || 8.0) * 10 - 8))) },
+                    { label: 'CS', score: Math.min(100, Math.max(0, Math.round((student?.gpa || 8.0) * 10 + 5))) },
                   ].map(s => (
                     <div key={s.label}>
                       <div className="flex justify-between text-xs text-ink-500 mb-1">

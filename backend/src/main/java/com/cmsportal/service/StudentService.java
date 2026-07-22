@@ -70,7 +70,48 @@ public class StudentService {
                 .user(user)
                 .build();
 
-        return studentRepository.save(student);
+        Student savedStudent = studentRepository.save(student);
+
+        // Auto-seed default attendance records
+        String[] subjects = {"Data Structures", "Operating Systems", "DBMS", "Computer Networks", "Software Engineering"};
+        int[] total = {60, 55, 58, 50, 52};
+        int[] attended = {52, 46, 50, 41, 48};
+        for (int i = 0; i < subjects.length; i++) {
+            double pct = Math.round((double) attended[i] / total[i] * 1000.0) / 10.0;
+            attendanceRepository.save(com.cmsportal.entity.Attendance.builder()
+                    .student(savedStudent)
+                    .subject(subjects[i])
+                    .totalClasses(total[i])
+                    .attendedClasses(attended[i])
+                    .percentage(pct)
+                    .build());
+        }
+
+        // Auto-seed default exams
+        examRepository.save(com.cmsportal.entity.Exam.builder().student(savedStudent).subject("Data Structures").examDate("2025-08-10")
+                .examTime("09:00 AM").venue("Hall A").type("upcoming").build());
+        examRepository.save(com.cmsportal.entity.Exam.builder().student(savedStudent).subject("Operating Systems").examDate("2025-08-12")
+                .examTime("09:00 AM").venue("Hall B").type("upcoming").build());
+        examRepository.save(com.cmsportal.entity.Exam.builder().student(savedStudent).subject("Mathematics").examDate("2025-05-20")
+                .type("past").marksObtained(82).totalMarks(100).grade("B+").remarks("Good").build());
+        examRepository.save(com.cmsportal.entity.Exam.builder().student(savedStudent).subject("Physics").examDate("2025-05-18")
+                .type("past").marksObtained(75).totalMarks(100).grade("B").remarks("Average").build());
+
+        // Auto-seed default pending fee transactions
+        String[] feeTypes = {"Tuition Fee", "Lab Fee", "Hostel Fee", "Exam Fee"};
+        double[] feeAmounts = {80000.0, 15000.0, 20000.0, 10000.0};
+        for (int i = 0; i < feeTypes.length; i++) {
+            feeTransactionRepository.save(com.cmsportal.entity.FeeTransaction.builder()
+                    .student(savedStudent)
+                    .description(feeTypes[i])
+                    .amount(feeAmounts[i])
+                    .mode("Online")
+                    .status("Pending")
+                    .transactionDate(java.time.LocalDateTime.now())
+                    .build());
+        }
+
+        return savedStudent;
     }
 
     public Student updateStudent(Long id, StudentRequest req) {

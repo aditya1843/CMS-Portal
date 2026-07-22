@@ -153,7 +153,7 @@ export default function Timetable() {
 
         {/* Action buttons */}
         <div className="flex gap-2">
-          <Button variant="secondary" size="sm" icon={<RefreshCw size={13} />} onClick={() => setEvents(TIMETABLE_EVENTS)}>Reset</Button>
+          <Button variant="secondary" size="sm" icon={<RefreshCw size={13} />} onClick={() => setEvents([])}>Clear</Button>
           <Button size="sm" icon={<Save size={13} />} onClick={handleSave}>{saved ? '✓ Saved!' : 'Save'}</Button>
         </div>
       </div>
